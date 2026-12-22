@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { experimentalSettingsQueryOptions } from "@/lib/experimental-settings-query";
+import { experimentalSettingsQueryOptions } from "@/api/companies-query";
 
 /** Default-off setup gate for Microsoft Foundry / Azure Foundry UI surfaces. */
 export function useAzureFoundryEnabled() {
