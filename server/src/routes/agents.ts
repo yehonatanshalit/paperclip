@@ -3507,11 +3507,11 @@ function inlineAgentFileMimeType(filename: string): string | null {
       res.json(metadata.models);
       return;
     }
-    if (type === "opencode_local" && provider === "openrouter") {
+    if ((type === "opencode_local" || type === "paperclip_runner") && provider === "openrouter") {
       res.json(await listOpenRouterModels(refresh));
       return;
     }
-    if (type === "opencode_local" && provider === "boundless") {
+    if ((type === "opencode_local" || type === "paperclip_runner") && provider === "boundless") {
       res.json(await listBoundlessModels(refresh));
       return;
     }
