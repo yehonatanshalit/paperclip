@@ -6467,11 +6467,11 @@ function inlineAgentFileMimeType(filename: string): string | null {
         existing.adapterType === "paperclip_runner"
           ? existingAdapterConfig.provider
           : undefined;
-      // Moving between the standalone Dot choice and general Runner is a new
+      // Moving between standalone external/managed providers and general Runner is a new
       // selection. Preserve historical edits within the general Runner rollout.
       if (!changingAdapterType && requestedAdapterType === "paperclip_runner"
         && rawEffectiveAdapterConfig.provider !== existingRunnerProvider
-        && (["openai_dot", "muse"].includes(String(rawEffectiveAdapterConfig.provider)) || ["openai_dot", "muse"].includes(String(existingRunnerProvider)))) {
+        && (["openai_dot", "muse", "azure_foundry"].includes(String(rawEffectiveAdapterConfig.provider)) || ["openai_dot", "muse", "azure_foundry"].includes(String(existingRunnerProvider)))) {
         await assertSelectableAdapterType(requestedAdapterType, rawEffectiveAdapterConfig, existing.companyId);
       }
       if (!isAgentSetupDraft(existing) && (

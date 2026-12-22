@@ -7,6 +7,5 @@ export function useAzureFoundryEnabled() {
   return {
     enabled: query.data?.enableAzureFoundry === true,
     loaded: query.isFetched,
-    failed: query.isError && !query.data,
   };
 }
