@@ -1,13 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { instanceSettingsApi } from "@/api/instanceSettings";
-import { queryKeys } from "@/lib/queryKeys";
+import { experimentalSettingsQueryOptions } from "@/lib/experimental-settings-query";
 
 /** Default-off setup gate for Microsoft Foundry / Azure Foundry UI surfaces. */
 export function useAzureFoundryEnabled() {
-  const query = useQuery({
-    queryKey: queryKeys.instance.experimentalSettings,
-    queryFn: () => instanceSettingsApi.getExperimental(),
-  });
+  const query = useQuery(experimentalSettingsQueryOptions);
   return {
     enabled: query.data?.enableAzureFoundry === true,
     loaded: query.isFetched,
