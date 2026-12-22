@@ -2060,6 +2060,11 @@ function inlineAgentFileMimeType(filename: string): string | null {
           "OpenAI Dot is experimental and disabled on this instance.",
           { code: "paperclip_runner_dot_disabled" },
         );
+      } else if (asRecord(config)?.provider === "azure_foundry") {
+        if (experimental.enableAzureFoundry !== true) throw unprocessable(
+          "Azure Foundry is experimental and disabled on this instance.",
+          { code: "paperclip_runner_azure_foundry_disabled" },
+        );
       } else if (asRecord(config)?.provider === "muse") {
         if (experimental.enableMuse !== true || experimental.enableNativeRunner !== true) throw unprocessable("Muse is experimental and disabled on this instance.", { code: "paperclip_runner_muse_disabled" });
       } else if (asRecord(config)?.provider === "grok_bot" && (experimental.enableGrokBot !== true || experimental.enableNativeRunner !== true)) {
